@@ -8,7 +8,7 @@ import { Provider } from "react-redux";
 import GlobalStyles from "./styles/GlobelStyle";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.js";
-
+import { HelmetProvider } from "react-helmet-async";
 import store from "./store/store";
 import AuthInitializer from "./componets/auth/AuthInitializer";
 import { AuthProvider } from "./context/AuthContext";
@@ -21,7 +21,9 @@ root.render(
       <GlobalStyles />
       <AuthInitializer>
         <AuthProvider>
-          <App />
+          <HelmetProvider>
+            <App />
+          </HelmetProvider>
         </AuthProvider>
       </AuthInitializer>
     </BrowserRouter>

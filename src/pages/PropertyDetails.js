@@ -18,7 +18,7 @@ import {
   FiGrid,
   FiDroplet,
 } from "react-icons/fi";
-
+import { Helmet } from "react-helmet-async";
 import api from "../utils/request";
 import Navbar from "../componets/layout/Navbar";
 
@@ -885,6 +885,23 @@ function PropertyDetails() {
       property.propertyType.slice(1)
     : "Property";
 
+  const seoTitle = property?.title
+    ? `${property.title} | estate.`
+    : "Property Details | estate.";
+
+  const seoDescription = property
+    ? `${property.title} - ${purposeLabel} in ${location || "UAE"}. ${
+        property.description ||
+        "Explore property details and contact the listing agent."
+      }`
+        .replace(/\s+/g, " ")
+        .slice(0, 160)
+    : "Explore properties for sale and rent in the UAE.";
+
+  const canonicalUrl = `${window.location.origin}/properties/${id}`;
+
+  const seoImage = images[0] || fallbackImage;
+
   const handleShare = async () => {
     try {
       if (navigator.share) {
@@ -939,8 +956,41 @@ function PropertyDetails() {
     );
   }
 
+  // return (
+  //   <>
+  //     <Navbar />
   return (
     <>
+      <Helmet>
+        <title>{seoTitle}</title>
+
+        <meta name="description" content={seoDescription} />
+
+        <meta name="robots" content="index, follow" />
+
+        <link rel="canonical" href={canonicalUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:type" content="product" />
+
+        <meta property="og:title" content={seoTitle} />
+
+        <meta property="og:description" content={seoDescription} />
+
+        <meta property="og:image" content={seoImage} />
+
+        <meta property="og:url" content={canonicalUrl} />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <meta name="twitter:title" content={seoTitle} />
+
+        <meta name="twitter:description" content={seoDescription} />
+
+        <meta name="twitter:image" content={seoImage} />
+      </Helmet>
+
       <Navbar />
 
       <Page>

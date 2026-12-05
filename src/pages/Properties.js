@@ -370,41 +370,6 @@ function normalizePropertiesResponse(responseData) {
     totalPages: Number(totalPages) || 1,
   };
 }
-
-// function PropertyListingCard({ property }) {
-//   const images = Array.isArray(property.images) ? property.images : [];
-
-//   const image =
-//     images[0]?.url ||
-//     property.image ||
-//     "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80";
-
-//   const location =
-//     [
-//       property.location?.area || property.areaName,
-//       property.location?.city || property.city,
-//     ]
-//       .filter(Boolean)
-//       .join(", ") || "Dubai, UAE";
-
-//   return (
-//     // <PropertyCard
-//     //   property={{
-//     //     id: property._id || property.id,
-//     //     title: property.title || "Untitled property",
-//     //     price: Number(property.price) || 0,
-//     //     purpose: property.purpose || "sale",
-//     //     location,
-//     //     bedrooms: property.bedrooms ?? 0,
-//     //     bathrooms: property.bathrooms ?? 0,
-//     //     area: property.area ?? 0,
-//     //     image,
-//     //     featured: Boolean(property.featured),
-//     //   }}
-//     // />
-//     <PropertyCard key={property.id} property={property} />
-//   );
-// }
 function PropertyListingCard({ property }) {
   return <PropertyCard property={property} />;
 }
@@ -424,6 +389,11 @@ function Properties() {
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
+
+  const hasActiveFilters = Object.values(appliedFilters).some(
+    (value) => value !== "" && value != null
+  );
 
   useEffect(() => {
     const nextFilters = getInitialFilters(searchParams);
@@ -482,7 +452,7 @@ function Properties() {
     fetchProperties();
 
     return () => controller.abort();
-  }, [appliedFilters, page, sort]);
+  }, [appliedFilters, page, sort, retryCount]);
 
   const updateFilter = (event) => {
     const { name, value } = event.target;
@@ -709,20 +679,53 @@ function Properties() {
                 <StateBox>
                   <h3>Unable to load properties</h3>
                   <p>{error}</p>
-                  <button
+                  {/* <button
                     type="button"
                     onClick={() => setAppliedFilters({ ...appliedFilters })}
                   >
                     Try again
+                  </button> */}
+                  <button
+                    type="button"
+                    onClick={() => setRetryCount((current) => current + 1)}
+                  >
+                    Try again
                   </button>
                 </StateBox>
-              ) : properties.length === 0 ? (
+              ) : // ) : properties.length === 0 ? (
+              //   <StateBox>
+              //     <FiSearch size={28} />
+              //     <h3>No properties found</h3>
+              //     <p>Try changing the filters or searching another area.</p>
+              //     <button type="button" onClick={resetFilters}>
+              //       Clear filters
+              //     </button>
+              //   </StateBox>
+              properties.length === 0 ? (
                 <StateBox>
                   <FiSearch size={28} />
-                  <h3>No properties found</h3>
-                  <p>Try changing the filters or searching another area.</p>
-                  <button type="button" onClick={resetFilters}>
-                    Clear filters
+
+                  <h3>
+                    {hasActiveFilters
+                      ? "No matching properties"
+                      : "No properties available yet"}
+                  </h3>
+
+                  <p>
+                    {hasActiveFilters
+                      ? "We couldn't find properties matching your criteria. Try adjusting your filters or searching another area."
+                      : "There are currently no properties available. Please check again later."}
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={
+                      hasActiveFilters
+                        ? resetFilters
+                        : () => setRetryCount((current) => current + 1)
+                    }
+                  >
+                    {hasActiveFilters ? "Clear filters" : "Try again"}
                   </button>
                 </StateBox>
               ) : (

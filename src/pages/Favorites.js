@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
+// import {
+//   FiHeart,
+//   FiArrowLeft,
+//   FiChevronLeft,
+//   FiChevronRight,
+// } from "react-icons/fi";
 import {
   FiHeart,
   FiArrowLeft,
   FiChevronLeft,
   FiChevronRight,
+  FiRefreshCw,
 } from "react-icons/fi";
 
 import Navbar from "../componets/layout/Navbar";
@@ -155,16 +162,70 @@ function Favorites() {
   const [pagination, setPagination] = useState(null);
   const [page, setPage] = useState(1);
 
+  // const [loading, setLoading] = useState(true);
+  // const [removingId, setRemovingId] = useState(null);
+  // const [error, setError] = useState("");
+
   const [loading, setLoading] = useState(true);
   const [removingId, setRemovingId] = useState(null);
-  const [error, setError] = useState("");
+
+  const [loadError, setLoadError] = useState("");
+  const [actionError, setActionError] = useState("");
+
+  const [retryCount, setRetryCount] = useState(0);
+
+  // useEffect(() => {
+  //   let isMounted = true;
+
+  //   const fetchFavorites = async () => {
+  //     setLoading(true);
+  //     setError("");
+
+  //     try {
+  //       const response = await api.get("/favorites", {
+  //         params: {
+  //           page,
+  //           limit: 12,
+  //         },
+  //       });
+
+  //       const result = response.data?.data;
+
+  //       if (isMounted) {
+  //         const validFavorites = (result?.favorites || []).filter(
+  //           (favorite) => favorite.property
+  //         );
+
+  //         setFavorites(validFavorites);
+  //         setPagination(result?.pagination || null);
+  //       }
+  //     } catch (err) {
+  //       if (isMounted) {
+  //         setError(
+  //           err.response?.data?.message ||
+  //             "Unable to load your favorite properties."
+  //         );
+  //       }
+  //     } finally {
+  //       if (isMounted) {
+  //         setLoading(false);
+  //       }
+  //     }
+  //   };
+
+  //   fetchFavorites();
+
+  //   return () => {
+  //     isMounted = false;
+  //   };
+  // }, [page]);
 
   useEffect(() => {
-    let isMounted = true;
+    const controller = new AbortController();
 
     const fetchFavorites = async () => {
       setLoading(true);
-      setError("");
+      setLoadError("");
 
       try {
         const response = await api.get("/favorites", {
@@ -172,27 +233,26 @@ function Favorites() {
             page,
             limit: 12,
           },
+          signal: controller.signal,
         });
 
         const result = response.data?.data;
 
-        if (isMounted) {
-          const validFavorites = (result?.favorites || []).filter(
-            (favorite) => favorite.property
-          );
+        const validFavorites = (result?.favorites || []).filter(
+          (favorite) => favorite.property
+        );
 
-          setFavorites(validFavorites);
-          setPagination(result?.pagination || null);
-        }
+        setFavorites(validFavorites);
+        setPagination(result?.pagination || null);
       } catch (err) {
-        if (isMounted) {
-          setError(
-            err.response?.data?.message ||
-              "Unable to load your favorite properties."
-          );
-        }
+        if (err.code === "ERR_CANCELED") return;
+
+        setLoadError(
+          err.response?.data?.message ||
+            "Unable to load your favorite properties. Please try again."
+        );
       } finally {
-        if (isMounted) {
+        if (!controller.signal.aborted) {
           setLoading(false);
         }
       }
@@ -200,16 +260,15 @@ function Favorites() {
 
     fetchFavorites();
 
-    return () => {
-      isMounted = false;
-    };
-  }, [page]);
+    return () => controller.abort();
+  }, [page, retryCount]);
 
   const handleRemoveFavorite = async (propertyId) => {
     if (removingId) return;
 
     setRemovingId(propertyId);
-    setError("");
+    // setError("");
+    setActionError("");
 
     try {
       await api.delete(`/favorites/${propertyId}`);
@@ -236,7 +295,11 @@ function Favorites() {
         setPage((previous) => previous - 1);
       }
     } catch (err) {
-      setError(
+      // setError(
+      //   err.response?.data?.message ||
+      //     "Unable to remove this property from favorites."
+      // );
+      setActionError(
         err.response?.data?.message ||
           "Unable to remove this property from favorites."
       );
@@ -261,12 +324,33 @@ function Favorites() {
             {pagination && ` ${pagination.total} saved properties.`}
           </p>
         </Header>
+        {actionError && <ErrorMessage>{actionError}</ErrorMessage>}
+        {/* {error && <ErrorMessage>{error}</ErrorMessage>} */}
 
-        {error && <ErrorMessage>{error}</ErrorMessage>}
-
-        {loading ? (
+        {/* {loading ? (
           <StateMessage>
             <p>Loading your favorite properties...</p>
+          </StateMessage>
+        ) : favorites.length === 0 ? ( */}
+        {loading ? (
+          <StateMessage>
+            <FiRefreshCw />
+            <h2>Loading favorites</h2>
+            <p>We're retrieving your saved properties.</p>
+          </StateMessage>
+        ) : loadError ? (
+          <StateMessage>
+            <FiRefreshCw />
+            <h2>Unable to load favorites</h2>
+            <p>{loadError}</p>
+
+            <BrowseLink
+              as="button"
+              type="button"
+              onClick={() => setRetryCount((current) => current + 1)}
+            >
+              Try again
+            </BrowseLink>
           </StateMessage>
         ) : favorites.length === 0 ? (
           <StateMessage>

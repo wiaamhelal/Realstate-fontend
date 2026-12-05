@@ -7,6 +7,7 @@ import AddProperty from "./pages/AddProperty";
 import ProtectedRoute from "./componets/auth/ProtectedRoute";
 import Register from "./pages/Register";
 import Favorites from "./pages/Favorites";
+import AdminDashboard from "./pages/AdminDashboard";
 function App() {
   return (
     <Routes>
@@ -31,6 +32,14 @@ function App() {
         element={
           <ProtectedRoute>
             <Favorites />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute requiredRole="admin">
+            <AdminDashboard />
           </ProtectedRoute>
         }
       />

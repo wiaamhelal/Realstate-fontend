@@ -1,11 +1,11 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, requiredRole }) => {
   const { user, initialized } = useSelector((state) => state.auth);
   const location = useLocation();
 
-  // Wait until the authentication check is complete
+  // Wait until authentication check is complete
   if (!initialized) {
     return (
       <div
@@ -24,6 +24,11 @@ const ProtectedRoute = ({ children }) => {
   // Redirect unauthenticated users to login
   if (!user) {
     return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  // Check required role
+  if (requiredRole && user.role !== requiredRole) {
+    return <Navigate to="/" replace />;
   }
 
   return children;
