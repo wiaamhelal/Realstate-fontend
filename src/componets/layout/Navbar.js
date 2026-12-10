@@ -8,7 +8,7 @@ import { logoutUser } from "../../store/authSlice";
 import { useDispatch } from "react-redux";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { FiHeart } from "react-icons/fi";
+import { FiHeart, FiLayout, FiArrowUpRight } from "react-icons/fi";
 import api from "../../utils/request";
 
 const FavoritesLink = styled(Link)`
@@ -152,6 +152,35 @@ const AddProperty = styled.button`
   }
 `;
 
+const AdminDemoButton = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border: 1px solid #b89564;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #b89564, #d2b17b);
+  color: #173c32;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: #173c32;
+    color: #d2b17b;
+    border-color: #173c32;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(23, 60, 50, 0.15);
+  }
+
+  @media (max-width: 768px) {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+`;
 const MenuButton = styled.button`
   display: none;
   align-items: center;
@@ -438,6 +467,11 @@ function Navbar() {
           >
             {menuOpen ? <FiX /> : <FiMenu />}
           </MenuButton>
+          <AdminDemoButton to="/admin" onClick={closeMenu}>
+            <FiLayout size={16} />
+            Admin Dashboard
+            <FiArrowUpRight size={14} />
+          </AdminDemoButton>
         </Actions>
       </Container>
     </NavbarWrapper>
