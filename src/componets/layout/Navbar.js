@@ -84,10 +84,10 @@ const NavLinks = styled.div`
     transition: color 0.2s;
   }
 
-  a:hover,
-  a.active {
-    color: #173c32;
-  }
+  // a:hover,
+  // a.active {
+  //   color: #173c32;
+  // }
 
   @media (max-width: 768px) {
     display: ${({ $open }) => ($open ? "flex" : "none")};
@@ -170,7 +170,7 @@ const AdminDemoButton = styled(Link)`
 
   &:hover {
     background: #173c32;
-    color: #d2b17b;
+    color: white;
     border-color: #173c32;
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(23, 60, 50, 0.15);
@@ -395,6 +395,11 @@ function Navbar() {
           <a href="#locations" onClick={closeMenu}>
             Locations
           </a>
+          <AdminDemoButton to="/admin" onClick={closeMenu}>
+            <FiLayout size={16} />
+            Admin Dashboard
+            <FiArrowUpRight size={14} />
+          </AdminDemoButton>
         </NavLinks>
 
         <Actions>
@@ -467,11 +472,6 @@ function Navbar() {
           >
             {menuOpen ? <FiX /> : <FiMenu />}
           </MenuButton>
-          <AdminDemoButton to="/admin" onClick={closeMenu}>
-            <FiLayout size={16} />
-            Admin Dashboard
-            <FiArrowUpRight size={14} />
-          </AdminDemoButton>
         </Actions>
       </Container>
     </NavbarWrapper>

@@ -53,6 +53,20 @@ export const logoutUser = createAsyncThunk(
 
 const initialState = {
   user: null,
+  // user: {
+  //   email: "test.agent.2026.1027@example.com",
+  //   isAccountVerified: true,
+  //   role: "admin",
+  //   isActive: true,
+  //   profilePhoto: {
+  //     url: "https://t4.ftcdn.net/jpg/05/18/41/91/360_F_518419158_yXXBww2r5Z3XoutBxRX8KHNZOpPjhC03.jpg",
+  //     publicId: "uz4fi2lh2dvpgi3wqmgk",
+  //   },
+  //   token:
+  //     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZTBjOTA5NGNlMWM4ZWVhODk4NzZkOCIsImlhdCI6MTc5Njk4NjIwMCwiZXhwIjoxNzk3NTkxMDAwfQ.7pVGXn2hoOWyOCe7BmEKyy7Bvc6ueJZnZVKYDs9em68",
+  //   username: "Test",
+  //   _id: "6ae0c9094ce1c8eea89876d8",
+  // },
   loading: false,
   initialized: false,
   error: null,

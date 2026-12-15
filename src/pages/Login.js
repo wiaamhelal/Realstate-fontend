@@ -17,9 +17,13 @@ const Login = () => {
   // }, [user]);
   const { loading, error, user } = useSelector((state) => state.auth);
 
+  // const [formData, setFormData] = useState({
+  //   email: "",
+  //   password: "",
+  // });
   const [formData, setFormData] = useState({
-    email: "",
-    password: "",
+    email: "test.agent.2026.1027@example.com",
+    password: "TestPass2026!",
   });
 
   const [validationError, setValidationError] = useState("");
@@ -99,6 +103,7 @@ const Login = () => {
                 name="email"
                 placeholder="you@example.com"
                 value={formData.email}
+                // value={"test.agent.2026.1027@example.com"}
                 onChange={handleChange}
                 autoComplete="email"
                 required
@@ -120,6 +125,7 @@ const Login = () => {
                 name="password"
                 placeholder="Enter your password"
                 value={formData.password}
+                // value={"TestPass2026!"}
                 onChange={handleChange}
                 autoComplete="current-password"
                 required
