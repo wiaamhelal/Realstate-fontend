@@ -78,7 +78,7 @@ const NavLinks = styled.div`
   gap: 30px;
 
   a {
-    color: #626860;
+    // color: #626860;
     font-size: 14px;
     font-weight: 500;
     transition: color 0.2s;
@@ -161,7 +161,7 @@ const AdminDemoButton = styled(Link)`
   border: 1px solid #b89564;
   border-radius: 8px;
   background: linear-gradient(135deg, #b89564, #d2b17b);
-  color: #173c32;
+  color: white;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
