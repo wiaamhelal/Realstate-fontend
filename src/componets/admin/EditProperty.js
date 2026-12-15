@@ -610,7 +610,7 @@ function EditProperty() {
         {error && <Message $error>{error}</Message>}
         {success && <Message $success>{success}</Message>}
 
-        <SubmitArea>
+        {/* <SubmitArea>
           <SubmitButton type="submit" disabled={loading}>
             {loading ? "Saving Changes..." : "Save Changes"}
           </SubmitButton>
@@ -621,7 +621,7 @@ function EditProperty() {
           >
             Cancel
           </CancelButton>
-        </SubmitArea>
+        </SubmitArea> */}
       </Form>
     </Page>
   );

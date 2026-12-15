@@ -478,7 +478,8 @@ const PendingApprovals = () => {
                         <ApproveButton
                           type="button"
                           onClick={() => handleApprove(property._id)}
-                          disabled={approvingId !== null}
+                          // disabled={approvingId !== null}
+                          disabled={true}
                         >
                           <FiCheck />
                           {approvingId === property._id

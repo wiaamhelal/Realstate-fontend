@@ -87,7 +87,21 @@ const Login = () => {
         <Description>
           Find your next property and manage your real estate journey.
         </Description>
+        <DemoCredentials>
+          <DemoTitle>Demo Account</DemoTitle>
 
+          <DemoField>
+            <span>Email</span>
+            <strong>test.agent.2026.1027@example.com</strong>
+          </DemoField>
+
+          <DemoField>
+            <span>Password</span>
+            <strong>TestPass2026!</strong>
+          </DemoField>
+
+          <DemoNote>Use these credentials to explore the demo account</DemoNote>
+        </DemoCredentials>
         <Form onSubmit={handleSubmit}>
           <FieldGroup>
             <FieldLabel htmlFor="email">Email address</FieldLabel>
@@ -367,5 +381,42 @@ const SecurityNote = styled.p`
   border-top: 1px solid #303a32;
   color: #7f8980;
   text-align: center;
+  font-size: 11px;
+`;
+const DemoCredentials = styled.div`
+  margin-bottom: 24px;
+  padding: 17px;
+  border: 1px solid rgba(184, 149, 100, 0.3);
+  border-radius: 10px;
+  background: rgba(184, 149, 100, 0.07);
+`;
+
+const DemoTitle = styled.h3`
+  margin: 0 0 14px;
+  color: #c6a475;
+  font-size: 13px;
+`;
+
+const DemoField = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+
+  span {
+    color: #929d94;
+    font-size: 11px;
+  }
+
+  strong {
+    color: #f5f2eb;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+`;
+
+const DemoNote = styled.p`
+  margin: 5px 0 0;
+  color: #929d94;
   font-size: 11px;
 `;
