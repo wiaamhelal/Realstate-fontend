@@ -9,13 +9,18 @@ import Register from "./pages/Register";
 import Favorites from "./pages/Favorites";
 import AdminLayout from "./componets/admin/AdminLayout";
 import AdminDashboard from "./pages/AdminDashboard";
-// import AdminSectionPlaceholder from "./pages/AdminSectionPlaceholder";
 import PendingApprovals from "./pages/PendingApprovals";
 import PropertiesManagement from "./pages/PropertiesManagement";
 import AdminPropertyDetails from "./componets/admin/AdminPropertyDetails";
 import EditProperty from "./componets/admin/EditProperty";
 import AdminUsers from "./pages/AdminUsers";
 import AdminAgents from "./componets/admin/AdminAgents";
+import AgentLayout from "./componets/agent/AgentLayout";
+import AgentDashboard from "./componets/AgentDashboard";
+import AgentProperties from "./pages/AgentProperties";
+import AgentPropertyDetails from "./pages/AgentPropertyDetails";
+import AgentEditProperty from "./componets/agent/AgentEditProperty";
+
 function App() {
   return (
     <Routes>
@@ -43,22 +48,6 @@ function App() {
           </ProtectedRoute>
         }
       />
-      {/* <Route
-        path="/admin"
-        element={
-          <ProtectedRoute requiredRole="admin">
-            <AdminLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route index element={<AdminDashboard />} />
-        <Route path="properties/:id" element={<AdminPropertyDetails />} />
-        <Route path="properties" element={<PropertiesManagement />} />
-        <Route path="pending-approvals" element={<PendingApprovals />} />
-        <Route path="properties/:id/edit" element={<EditProperty />} />
-        <Route path="users" element={<AdminUsers />} />
-        <Route path="agents" element={<AdminAgents />} />
-      </Route> */}
       <Route
         path="/admin"
         element={
@@ -76,6 +65,21 @@ function App() {
         <Route path="pending-approvals" element={<PendingApprovals />} />
         <Route path="users" element={<AdminUsers />} />
         <Route path="agents" element={<AdminAgents />} />
+      </Route>
+
+      <Route
+        path="/agent"
+        element={
+          <ProtectedRoute requiredRole="agent">
+            <AgentLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<AgentDashboard />} />
+        <Route path="properties" element={<AgentProperties />} />
+        <Route path="properties/:id" element={<AgentPropertyDetails />} />
+        <Route path="add-property" element={<AddProperty />} />
+        <Route path="properties/:id/edit" element={<AgentEditProperty />} />
       </Route>
     </Routes>
   );

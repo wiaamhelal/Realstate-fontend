@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import Navbar from "../componets/layout/Navbar";
 import api from "../utils/request";
@@ -35,7 +35,13 @@ const availableAmenities = [
 ];
 
 function AddProperty() {
+  // const navigate = useNavigate();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const isAgentPage = location.pathname.startsWith("/agent");
+
+  // باقي الكود كما هو
 
   const [form, setForm] = useState(initialForm);
   const [amenities, setAmenities] = useState([]);
@@ -180,11 +186,25 @@ function AddProperty() {
 
       setSuccess("Property created successfully!");
 
-      const propertyId = response.data?.property?._id;
+      // const propertyId = response.data?.property?._id;
+
+      // if (propertyId) {
+      //   setTimeout(() => {
+      //     navigate(`/properties/${propertyId}`);
+      //   }, 1200);
+      // }
+      const propertyId =
+        response.data?.property?._id ||
+        response.data?.data?._id ||
+        response.data?.data?.property?._id;
 
       if (propertyId) {
         setTimeout(() => {
-          navigate(`/properties/${propertyId}`);
+          if (isAgentPage) {
+            navigate(`/agent/properties/${propertyId}`);
+          } else {
+            navigate(`/properties/${propertyId}`);
+          }
         }, 1200);
       }
     } catch (err) {
@@ -199,7 +219,7 @@ function AddProperty() {
 
   return (
     <>
-      <Navbar />
+      {!isAgentPage && <Navbar />}
 
       <Page>
         <PageHeader>

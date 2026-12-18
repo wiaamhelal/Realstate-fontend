@@ -395,11 +395,15 @@ function Navbar() {
           <a href="#locations" onClick={closeMenu}>
             Locations
           </a>
-          <AdminDemoButton to="/admin" onClick={closeMenu}>
-            <FiLayout size={16} />
-            Admin Dashboard
-            <FiArrowUpRight size={14} />
-          </AdminDemoButton>
+          {user?.role === "agent" ? (
+            <AdminDemoButton to="/agent">Agent Dashboard</AdminDemoButton>
+          ) : (
+            <AdminDemoButton to="/admin" onClick={closeMenu}>
+              <FiLayout size={16} />
+              Admin Dashboard
+              <FiArrowUpRight size={14} />
+            </AdminDemoButton>
+          )}
         </NavLinks>
 
         <Actions>

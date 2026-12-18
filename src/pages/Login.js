@@ -63,8 +63,19 @@ const Login = () => {
 
       await fetchCurrentUser();
 
-      const destination = location.state?.from?.pathname || "/";
-      navigate(destination, { replace: true });
+      // const destination = location.state?.from?.pathname || "/";
+      // navigate(destination, { replace: true });
+      const destination = location.state?.from?.pathname;
+
+      if (destination) {
+        navigate(destination, { replace: true });
+      } else if (user?.role === "admin") {
+        navigate("/admin", { replace: true });
+      } else if (user?.role === "agent") {
+        navigate("/agent", { replace: true });
+      } else {
+        navigate("/", { replace: true });
+      }
     } catch {
       // The error message is managed by authSlice.
     }
